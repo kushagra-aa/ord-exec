@@ -12,27 +12,29 @@
 
 ## Phase 1 – Core Domain Modeling (45–60 min)
 
-* [ ] Define **OrderState enum**
+* [X] Define **OrderState enum**
   * `pending | routing | building | submitted | confirmed | failed`
-* [ ] Define core domain types:
+* [X] Define core domain types:
   * `Order`
   * `Quote`
   * `ExecutionResult`
   * `Provider`
-* [ ] Define state transition rules (pure functions)
-* [ ] Define domain errors (`RoutingError`, `ExecutionError`)
+* [X] Define state transition rules (pure functions)
+* [X] Define domain errors (`RoutingError`, `ExecutionError`)
+* [X] Tests
 
 ## Phase 2 – Persistence Layer (45–60 min)
 
-* [ ] Setup DB connection (Prisma / Drizzle / Knex)
-* [ ] Orders table
-* [ ] OrderEvents table (audit trail)
-* [ ] Failure metadata storage
-* [ ] Repository layer
+* [X] Setup DB connection (Prisma / Drizzle / Knex)
+* [X] Orders table
+* [X] OrderEvents table (audit trail)
+* [X] Failure metadata storage
+* [X] Repository layer
   * `createOrder`
   * `updateOrderState`
   * `appendOrderEvent`
   * `getOrderById`
+* [X] Tests
 
 ## Phase 3 – Mock Provider Implementations (45 min)
 
