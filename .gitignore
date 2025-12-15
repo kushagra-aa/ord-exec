@@ -1,0 +1,8 @@
+# Blackhole
+node_modules/
+
+# Editor preferences
+.vscode/*
+
+# Environment variables
+.env*
