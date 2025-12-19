@@ -38,15 +38,16 @@
 
 ## Phase 3 – Mock Provider Implementations (45 min)
 
-* [ ] Create Provider interface
-* [ ] Implement:
+* [X] Create Provider interface
+* [X] Implement:
   * `RaydiumMockProvider`
   * `MeteoraMockProvider`
-* [ ] Simulate:
+* [X] Simulate:
   * latency
   * price variance
   * deterministic failures
-* [ ] Add provider comparison logic (router)
+* [X] Add provider comparison logic (router)
+* [X] Tests
 
 ## Phase 4 – Queue & Worker System (60–75 min)
 
