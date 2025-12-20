@@ -4,16 +4,10 @@ import { eq } from "drizzle-orm";
 import { transitionState } from "../../domain/order/order.machine";
 import { OrderState } from "../../domain/order/order.state";
 import { Order } from "../../domain/order/order.types";
-import { db, DBType } from "../db";
+import { db } from "../db";
 import { orderEvents, orders } from "../schema";
 
 export class OrderRepository {
-  db: DBType;
-
-  constructor(db: DBType) {
-    this.db = db;
-  }
-
   async createOrder(input: {
     tokenIn: string;
     tokenOut: string;
