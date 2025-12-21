@@ -3,6 +3,7 @@ import { OrderState } from "../domain/order/order.state";
 import { DOMAIN_EVENTS, eventBus } from "../events/events.bus";
 import { OrderRepository } from "../persistence/repositories/order.repository";
 import { DexRouter } from "../router/dex.router";
+import { sleep } from "../utils/sleep";
 
 export class OrderExecutor {
   constructor(
@@ -66,6 +67,7 @@ export class OrderExecutor {
     next: OrderState,
     metadata?: unknown,
   ) {
+    await sleep(5000);
     if (current === next) {
       return; // idempotent retry-safe
     }

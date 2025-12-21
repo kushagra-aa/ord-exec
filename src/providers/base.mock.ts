@@ -18,7 +18,7 @@ export abstract class BaseMockProvider {
   ) {}
 
   protected async simulateQuote(amount: number): Promise<Quote> {
-    await sleep(200 + Math.random() * 300); // 200–500ms
+    await sleep(2000 + Math.random() * 3000); // 200–500ms
 
     this.failureCounter++;
     if (this.failureCounter % this.failEveryN === 0) {

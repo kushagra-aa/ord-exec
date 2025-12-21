@@ -78,16 +78,10 @@
 
 ## Phase 7 – Tests (Important) (90–120 min)
 
-* [ ] Unit tests
+* [X] Unit tests
   * routing logic
   * state transitions
   * retry behavior
-* [ ] Integration tests
-  * queue execution
-  * WebSocket lifecycle
-* [ ] Failure tests
-  * provider failure
-  * retry exhaustion
 
 ## Phase 8 – Docs & Demo (45–60 min)
 
@@ -98,4 +92,3 @@
   * extension points
 * [ ] Postman collection
 * [ ] Demo script (for video)
-* [ ] Deployment (Render / Fly / Railway)

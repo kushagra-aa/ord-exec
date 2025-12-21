@@ -1,3 +1,5 @@
+import "./api/ws/orders.ws";
+
 import { buildApp } from "./app";
 import { env } from "./config/env";
 import { createOrderWorker } from "./queue/order.worker";
