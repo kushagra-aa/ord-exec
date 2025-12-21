@@ -85,10 +85,10 @@
 
 ## Phase 8 – Docs & Demo (45–60 min)
 
-* [ ] README
+* [X] README
   * architecture
   * order lifecycle
   * why market order
   * extension points
-* [ ] Postman collection
+* [X] Postman collection
 * [ ] Demo script (for video)

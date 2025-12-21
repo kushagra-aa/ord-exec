@@ -1,0 +1,56 @@
+{
+	"info": {
+		"_postman_id": "73dcd681-33b9-4676-9a29-41373210f8b1",
+		"name": "OrdExc",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "34253597"
+	},
+	"item": [
+		{
+			"name": "Health",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/health",
+					"host": [
+						"http://localhost:3000"
+					],
+					"path": [
+						"health"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Order",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"tokenIn\": \"SOL\",\r\n  \"tokenOut\": \"USDC\",\r\n  \"amount\": 10,\r\n  \"slippageTolerance\": 0.01\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/orders/execute",
+					"host": [
+						"http://localhost:3000"
+					],
+					"path": [
+						"api",
+						"orders",
+						"execute"
+					]
+				},
+				"description": "**Create Order**  \n\nCreates a new order to execute a token swap.\n\n---\n\n## Request\n\n**Method:** `POST`  \n**URL:** `http://localhost:3000/api/orders/execute`\n\n### Body (JSON)\n```json\n{\n  \"tokenIn\": \"SOL\",\n  \"tokenOut\": \"USDC\",\n  \"amount\": 10,\n  \"slippageTolerance\": 0.01\n}\n```\n\n#### Body fields\n- `tokenIn` *(string, required)* – Symbol of the token you are swapping **from** (e.g., `\"SOL\"`).\n- `tokenOut` *(string, required)* – Symbol of the token you are swapping **to** (e.g., `\"USDC\"`).\n- `amount` *(number, required)* – Amount of `tokenIn` to swap.\n- `slippageTolerance` *(number, required)* – Maximum acceptable slippage, expressed as a decimal (e.g., `0.01` = 1%).\n\n---\n\n## Response\n\nOn success, the API responds with **202 Accepted** and an order identifier:\n\n```json\n{\n  \"orderId\": \"20649ec6-72e9-442f-951f-466948dd537f\"\n}\n```\n\n#### Response fields\n- `orderId` *(string)* – Unique identifier for the created order. Use this to track order status or subscribe to order updates.\n\n---\n\n## Notes\n- The `202 Accepted` status indicates the order has been accepted for processing but may not be fully executed yet.\n- This endpoint may depend on:\n  - A healthy backend service (check any available health endpoint if needed).\n  - Proper environment configuration (e.g., base URLs and any auth, if applicable).\n- Use the returned `orderId` with the relevant order status or WebSocket subscription endpoint to monitor execution."
+			},
+			"response": []
+		}
+	]
+}
