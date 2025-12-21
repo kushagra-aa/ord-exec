@@ -4,10 +4,16 @@ import { eq } from "drizzle-orm";
 import { transitionState } from "../../domain/order/order.machine";
 import { OrderState } from "../../domain/order/order.state";
 import { Order } from "../../domain/order/order.types";
-import { db } from "../db";
+import { DBType } from "../db";
 import { orderEvents, orders } from "../schema";
 
 export class OrderRepository {
+  db: DBType;
+
+  constructor(db: DBType) {
+    this.db = db;
+  }
+
   async createOrder(input: {
     tokenIn: string;
     tokenOut: string;
@@ -17,7 +23,7 @@ export class OrderRepository {
     const id = randomUUID();
     const now = new Date();
 
-    const [row] = await db
+    const [row] = await this.db
       .insert(orders)
       .values({
         id,
@@ -42,7 +48,7 @@ export class OrderRepository {
   }): Promise<void> {
     const nextState = transitionState(params.from, params.to);
 
-    await db
+    await this.db
       .update(orders)
       .set({
         state: nextState,
@@ -58,7 +64,7 @@ export class OrderRepository {
     to: OrderState;
     metadata?: unknown;
   }): Promise<void> {
-    await db.insert(orderEvents).values({
+    await this.db.insert(orderEvents).values({
       id: randomUUID(),
       orderId: params.orderId,
       fromState: params.from,
@@ -69,7 +75,7 @@ export class OrderRepository {
   }
 
   async getOrderById(orderId: string): Promise<Order | null> {
-    const [row] = await db
+    const [row] = await this.db
       .select()
       .from(orders)
       .where(eq(orders.id, orderId))
@@ -77,9 +83,14 @@ export class OrderRepository {
 
     return row ? (row as unknown as Order) : null;
   }
+  async getOrders(): Promise<Order[] | null> {
+    const row = await this.db.select().from(orders);
+
+    return row ? (row as unknown as Order[]) : null;
+  }
 
   async getEventsForOrder(orderId: string) {
-    return db
+    return this.db
       .select()
       .from(orderEvents)
       .where(eq(orderEvents.orderId, orderId));

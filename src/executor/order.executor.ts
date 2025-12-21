@@ -69,7 +69,6 @@ export class OrderExecutor {
     if (current === next) {
       return; // idempotent retry-safe
     }
-
     await this.repo.updateOrderState({
       orderId,
       from: current,

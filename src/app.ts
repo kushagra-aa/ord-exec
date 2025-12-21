@@ -1,5 +1,7 @@
-import websocket from "@fastify/websocket";
 import Fastify from "fastify";
+
+import { ordersRoutes } from "./api/orders/orders.routes";
+import { wsPlugin } from "./api/ws/ws.plugin";
 
 export function buildApp() {
   const app = Fastify({
@@ -17,7 +19,8 @@ export function buildApp() {
     },
   });
 
-  app.register(websocket);
+  app.register(wsPlugin);
+  app.register(ordersRoutes);
 
   app.get("/health", async () => {
     await new Promise((res) => setTimeout(res, 2000));
